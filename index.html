@@ -1,76 +1,87 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
-  <meta charset="utf-8" />
-  <title>Dados Governamentais - Agrotoxicos no litoral de São Paulo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="css/styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portal de Dados Ambientais</title>
+
+    <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-  <header>
-    <h1>Dados Governamentais</h1>
-    <p>Links oficiais sobre uso de agroquímicos e dados ambientais</p>
-  </header>
 
-  <main>
-    <section id="busca">
-      <h2>Filtrar por tema</h2>
-      <label for="tema">Tema:</label>
-      <select id="tema" aria-label="Filtrar por tema">
-        <option value="">Todos</option>
-        <option value="agroquimicos">Uso de agroquímicos</option>
-        <option value="regulacao">Regulamentação</option>
-        <option value="ambiente">Impacto ambiental</option>
-      </select>
+<header>
+    <h1>Portal de Dados Ambientais</h1>
+    <p>Consulta de informações públicas e oficiais</p>
+</header>
 
-      <label for="regiao" style="margin-left:1rem;">Região:</label>
-      <select id="regiao" aria-label="Filtrar por região">
-        <option value="">Todas as regiões</option>
-        <option value="litoral-sp">Litoral de SP</option>
-        <option value="ainda-em-analise">Outras</option>
-      </select>
 
-      <button id="btn-filtrar" aria-label="Aplicar filtro">Filtrar</button>
-    </section>
+<section class="container">
 
-    <section id="cards" aria-label="Links oficiais">
-      <article class="card" data-tema="agroquimicos" data-regiao="litoral-sp">
-        <h3>Uso de agroquímicos no litoral de São Paulo</h3>
-        <p>Dados oficiais sobre consumo, regulamentação e monitoramento.</p>
-        <a href="https://www.gov.br/ppa" target="_blank" rel="noopener">Fonte oficial (exemplo)</a>
-      </article>
+    <h2>Escolha um tema</h2>
 
-      <!-- Adicione mais cards com links oficiais reais -->
-      <article class="card" data-tema="regulacao" data-regiao="litoral-sp">
-        <h3>Regulamentação de pesticidas no Brasil</h3>
-        <p>Leis e portarias disponíveis nos portals oficiais.</p>
-        <a href="https://www.gov.br/agro" target="_blank" rel="noopener">Fonte oficial</a>
-      </article>
 
-      <article class="card" data-tema="ambiente" data-regiao="litoral-sp">
-        <h3>Monitoramento ambiental e dados públicos</h3>
-        <p>Dados de impactos ambientais e qualidade de água.</p>
-        <a href="https://www.gov.br/ibama" target="_blank" rel="noopener">Fonte oficial</a>
-      </article>
-    </section>
+    <select id="tema">
 
-    <section id="fonte" aria-label="Fontes oficiais utilizadas">
-      <h2>Fontes oficiais utilizadas</h2>
-      <ul id="lista-fontes">
-        <li><a href="https://www.gov.br" target="_blank" rel="noopener">Portal Gov.br</a> — ponto de acesso a serviços e portais oficiais</li>
-        <li><a href="https://www.gov.br/agricultura-pecuaria-e-abastecimento" target="_blank" rel="noopener">MAPA - Ministério da Agricultura, Pecuária e Abastecimento</a></li>
-        <li><a href="https://www.ibama.gov.br" target="_blank" rel="noopener">IBAMA</a> — dados ambientais</li>
-        <li><a href="https://agrofit.adama.gov.br" target="_blank" rel="noopener">Agrofit</a> — cadastro de defensivos agrícolas</li>
-        <!-- Adicione outras fontes oficiais reais conforme necessário -->
-      </ul>
-      <p>Data da última atualização do conteúdo: <span id="ultima-atualizacao">YYYY-MM-DD</span></p>
-    </section>
-  </main>
+        <option value="">
+            Selecione uma informação
+        </option>
 
-  <footer>
-    <p>Este site é informativo e aponta para fontes oficiais. Verifique sempre as páginas oficiais para as informações mais recentes.</p>
-  </footer>
+        <option value="agrotoxicos">
+            Uso de agrotóxicos no litoral de São Paulo
+        </option>
 
-  <script src="js/main.js"></script>
+
+        <option value="qualidade">
+            Qualidade da água
+        </option>
+
+
+        <option value="desmatamento">
+            Monitoramento de desmatamento
+        </option>
+
+
+        <option value="clima">
+            Dados climáticos
+        </option>
+
+
+    </select>
+
+
+    <button onclick="buscarDados()">
+        Consultar fonte oficial
+    </button>
+
+
+    <div id="resultado">
+
+        <h3>Resultado:</h3>
+
+        <p>
+            Selecione um tema para acessar os dados.
+        </p>
+
+    </div>
+
+
+</section>
+
+
+<footer>
+
+<p>
+Projeto de consulta ambiental - Dados públicos
+</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
 </body>
+
 </html>
