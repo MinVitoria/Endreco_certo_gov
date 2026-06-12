@@ -1,31 +1,99 @@
-// Filtrar cards por tema/região
-document.addEventListener('DOMContentLoaded', function() {
-  const btnFiltrar = document.getElementById('btn-filtrar');
-  const temaSel = document.getElementById('tema');
-  const regiaoSel = document.getElementById('regiao');
-  const cards = Array.from(document.querySelectorAll('.card'));
+function buscarDados(){
 
-  function applyFilters() {
-    const tema = (temaSel.value || '').toLowerCase();
-    const regiao = (regiaoSel.value || '').toLowerCase();
 
-    cards.forEach(card => {
-      const cardTema = (card.dataset.tema || '').toLowerCase();
-      const cardRegiao = (card.dataset.regiao || '').toLowerCase();
+let tema =
+document.getElementById("tema").value;
 
-      const matchTema = !tema || cardTema === tema;
-      const matchRegiao = !regiao || cardRegiao === regiao;
 
-      if (matchTema && matchRegiao) {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  }
+let resultado =
+document.getElementById("resultado");
 
-  btnFiltrar.addEventListener('click', applyFilters);
 
-  // Opcional: aplicar filtro automático ao carregar
-  applyFilters();
-});
+
+let links = {
+
+
+agrotoxicos:{
+
+nome:"Uso de agrotóxicos no litoral de São Paulo",
+
+site:
+"https://dados.gov.br/"
+
+},
+
+
+qualidade:{
+
+nome:"Qualidade da água",
+
+site:
+"https://www.gov.br/ana/pt-br"
+
+},
+
+
+desmatamento:{
+
+nome:"Monitoramento ambiental",
+
+site:
+"https://terrabrasilis.dpi.inpe.br/"
+
+},
+
+
+clima:{
+
+nome:"Dados meteorológicos",
+
+site:
+"https://www.gov.br/inmet/pt-br"
+
+}
+
+
+};
+
+
+
+if(tema===""){
+
+
+resultado.innerHTML =
+`
+<h3>Atenção</h3>
+
+<p>
+Escolha um tema para consultar.
+</p>
+`;
+
+return;
+
+}
+
+
+
+resultado.innerHTML =
+
+`
+
+<h3>${links[tema].nome}</h3>
+
+
+<p>
+Clique abaixo para acessar dados oficiais:
+</p>
+
+
+<a href="${links[tema].site}"
+target="_blank">
+
+Acessar site do governo
+
+</a>
+
+`;
+
+}
